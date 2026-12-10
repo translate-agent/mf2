@@ -26,6 +26,21 @@ type Template struct {
 	bidi     bool
 }
 
+// New returns a new Template.
+func New(options ...Option) *Template {
+	t := &Template{
+		registry: NewRegistry(),
+		locale:   language.AmericanEnglish,
+		dir:      DirLTR,
+	}
+
+	for _, o := range options {
+		o(t)
+	}
+
+	return t
+}
+
 // Direction represents text directionality.
 type Direction uint8
 
@@ -229,21 +244,6 @@ func newFallbackValue(expr ast.Expression) *ResolvedValue {
 	case ast.Variable:
 		return wrap(v.String())
 	}
-}
-
-// New returns a new Template.
-func New(options ...Option) *Template {
-	t := &Template{
-		registry: NewRegistry(),
-		locale:   language.AmericanEnglish,
-		dir:      DirLTR,
-	}
-
-	for _, o := range options {
-		o(t)
-	}
-
-	return t
 }
 
 // Option is a template option.
